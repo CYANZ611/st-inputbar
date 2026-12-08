@@ -1,0 +1,8 @@
+{
+  "display_name": "输入区整理（QR 单行 + 折叠）",
+  "loading_order": 90,
+  "js": "index.js",
+  "css": "style.css",
+  "author": "anonymous",
+  "version": "1.0.0"
+}

@@ -1,0 +1,156 @@
+/* ============================================================
+   输入区整理：QR 快捷回复单行横向滚动 + 可折叠
+   适配 SillyTavern 1.12+（QR 扩展为酒馆内置）
+   ============================================================ */
+
+/* ---------- 1. QR 行：单行、可横向滑动 ---------- */
+#send_form > #qr--bar {
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  overflow-anchor: none;
+  direction: ltr;
+  scrollbar-width: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  order: 20 !important;
+  padding: 3px 8px !important;
+  margin: 4px 0 0 0 !important;
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  z-index: 6;
+  background: var(--SmartThemeBlurTintColor, rgba(0, 0, 0, .25));
+  border-radius: 14px 14px 0 0;
+}
+
+#send_form > #qr--bar::-webkit-scrollbar { display: none; height: 0; }
+
+/* 每一组按钮都排在同一行，不换行、不被拉伸 */
+#send_form > #qr--bar > .qr--buttons,
+#send_form > #qr--bar .qr--buttons {
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  gap: 4px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#send_form > #qr--bar .qr--button {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  height: 26px !important;
+  max-height: 26px !important;
+  padding: 2px 9px !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 20px !important;
+  border-radius: 13px !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 70vw;
+}
+
+/* 酒馆助手等把工具栏塞进 QR 行的，同样压成一行 */
+#send_form > #qr--bar #input_helper_toolbar {
+  flex-wrap: nowrap !important;
+  position: static !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  transform: none !important;
+  inset: auto !important;
+}
+
+/* ---------- 2. 行内右侧的折叠把手 ---------- */
+#ib-qr-handle {
+  position: sticky;
+  right: 0;
+  flex: 0 0 auto;
+  align-self: center;
+  margin-left: 8px;
+  padding-left: 6px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--SmartThemeBodyColor, #ddd);
+  opacity: .6;
+  cursor: pointer;
+  z-index: 8;
+  background: linear-gradient(90deg, transparent, var(--SmartThemeBlurTintColor, rgba(0, 0, 0, .55)) 40%);
+}
+#ib-qr-handle:active { opacity: 1; }
+#ib-qr-handle > span {
+  padding: 2px 6px;
+  border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .25));
+  border-radius: 9px;
+  background: var(--SmartThemeBlurTintColor, rgba(0, 0, 0, .35));
+}
+
+/* ---------- 3. 压缩输入区留白 ---------- */
+#send_form {
+  position: relative;
+  padding-top: 0 !important;
+  row-gap: 0 !important;
+}
+#send_form > #nonQRFormItems {
+  padding: 0 2px !important;
+  row-gap: 2px !important;
+}
+#send_form > #nonQRFormItems > #send_textarea { margin-top: 0 !important; }
+
+/* 装饰层不抢点击（Claude Web 等主题的小吉祥物） */
+#send_form > .clawd-pile {
+  z-index: 1 !important;
+  pointer-events: none;
+}
+
+/* ---------- 4. 收起状态 ---------- */
+body.ib-qr-collapsed #send_form > #qr--bar {
+  height: 20px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  padding: 0 8px !important;
+  margin-top: 2px !important;
+  border-radius: 10px 10px 0 0;
+  background: transparent;
+  overflow: hidden !important;
+}
+body.ib-qr-collapsed #send_form > #qr--bar > .qr--buttons,
+body.ib-qr-collapsed #send_form > #qr--bar .qr--button,
+body.ib-qr-collapsed #send_form > #qr--bar #input_helper_toolbar {
+  display: none !important;
+}
+body.ib-qr-collapsed #send_form > .clawd-pile {
+  z-index: 6 !important;
+  pointer-events: auto;
+}
+
+/* ---------- 5. 宽屏：同样从左边开始，避免左侧按钮滚不到 ---------- */
+@media (min-width: 1000px) {
+  #send_form > #qr--bar {
+    justify-content: flex-start !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    border-radius: 12px 12px 0 0;
+  }
+}
